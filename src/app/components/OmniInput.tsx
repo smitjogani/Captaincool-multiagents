@@ -15,6 +15,37 @@ export default function OmniInput({ onSubmit, isLoading }: OmniInputProps) {
   const [isListening, setIsListening] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  // Live match state
+  const [liveMatches, setLiveMatches] = useState<any[]>([]);
+  const [selectedMatch, setSelectedMatch] = useState<any | null>(null);
+  const [isFetchingMatches, setIsFetchingMatches] = useState(false);
+  const [onStrike, setOnStrike] = useState('');
+  const [bowler, setBowler] = useState('');
+
+  const fetchLiveMatches = async () => {
+    setIsFetchingMatches(true);
+    try {
+      const res = await fetch('/api/live-matches');
+      const data = await res.json();
+      if (data && data.matches) {
+        setLiveMatches(data.matches);
+        if (data.matches.length > 0) {
+          handleSelectMatch(data.matches[0]);
+        }
+      }
+    } catch (e) {
+      console.error('Error fetching live matches', e);
+    } finally {
+      setIsFetchingMatches(false);
+    }
+  };
+
+  const handleSelectMatch = (match: any) => {
+    setSelectedMatch(match);
+    setOnStrike(match.battingSquad && match.battingSquad[0] ? match.battingSquad[0] : '');
+    setBowler(match.bowlingSquad && match.bowlingSquad[0] ? match.bowlingSquad[0] : '');
+  };
+
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files && e.target.files[0];
     if (file) {
@@ -72,21 +103,90 @@ export default function OmniInput({ onSubmit, isLoading }: OmniInputProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onSubmit({ textInput, urlContext, imageBase64 });
+
+    let compiledTextInput = textInput;
+    if (selectedMatch) {
+      compiledTextInput = 'Live Match Context: ' + selectedMatch.teams + 
+        ' | Score: ' + selectedMatch.liveScore + 
+        ' | Status: ' + selectedMatch.status + 
+        ' | Venue: ' + (selectedMatch.venue || 'N/A') +
+        ' | Batsman On Strike: ' + onStrike +
+        ' | Active Bowler: ' + bowler +
+        (textInput ? ' | Strategic override: ' + textInput : '');
+    }
+
+    onSubmit({ textInput: compiledTextInput, urlContext, imageBase64 });
   };
 
   return (
     <form onSubmit={handleSubmit} className="card" style={{ position: 'relative' }}>
-      <h3 className="display-sm mb-md">OMNI INPUT</h3>
-      
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--spacing-md)' }}>
+        <h3 className="display-sm" style={{ margin: 0 }}>OMNI INPUT</h3>
+        <button 
+          type="button" 
+          onClick={fetchLiveMatches} 
+          disabled={isFetchingMatches}
+          style={{ height: '36px', padding: '0 16px', fontSize: '11px' }}
+        >
+          {isFetchingMatches ? 'FETCHING LIVE...' : 'FETCH LIVE MATCHES'}
+        </button>
+      </div>
+
+      {liveMatches.length > 0 && (
+        <div style={{ position: 'relative', marginBottom: 'var(--spacing-md)' }}>
+          <label className="caption-uppercase" style={{ display: 'block', marginBottom: 'var(--spacing-xs)' }}>Select Live IPL Match</label>
+          <select 
+            onChange={(e) => {
+              const match = liveMatches.find(m => m.id === e.target.value);
+              if (match) handleSelectMatch(match);
+            }}
+            value={selectedMatch ? selectedMatch.id : ''}
+          >
+            {liveMatches.map((m: any) => (
+              <option key={m.id} value={m.id}>
+                {m.teams} ({m.liveScore})
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+
+      {selectedMatch && (
+        <div style={{ border: '1px solid var(--hairline)', padding: '16px', marginBottom: 'var(--spacing-md)', backgroundColor: '#050505' }}>
+          <div style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--primary)', marginBottom: '4px' }}>LIVE SCORECARD</div>
+          <div style={{ fontSize: '15px', fontFamily: 'var(--font-display)', letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '4px' }}>{selectedMatch.teams}</div>
+          <div style={{ fontSize: '14px', fontFamily: 'var(--font-mono)', marginBottom: '8px' }}>{selectedMatch.liveScore}</div>
+          <div style={{ fontSize: '12px', fontFamily: 'var(--font-text)', color: 'var(--muted)', fontStyle: 'italic', marginBottom: '12px' }}>{selectedMatch.status}</div>
+
+          <div className="grid grid-2">
+            <div>
+              <label className="caption-uppercase" style={{ display: 'block', marginBottom: '4px', fontSize: '10px' }}>Batsman On Strike</label>
+              <select value={onStrike} onChange={e => setOnStrike(e.target.value)}>
+                {selectedMatch.battingSquad.map((player: string) => (
+                  <option key={player} value={player}>{player}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="caption-uppercase" style={{ display: 'block', marginBottom: '4px', fontSize: '10px' }}>Active Bowler</label>
+              <select value={bowler} onChange={e => setBowler(e.target.value)}>
+                {selectedMatch.bowlingSquad.map((player: string) => (
+                  <option key={player} value={player}>{player}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </div>
+      )}
+
       <div style={{ position: 'relative', marginBottom: 'var(--spacing-md)' }}>
-        <label className="caption-uppercase" style={{ display: 'block', marginBottom: 'var(--spacing-xs)' }}>Match State / Context</label>
+        <label className="caption-uppercase" style={{ display: 'block', marginBottom: 'var(--spacing-xs)' }}>Match State / Custom Context</label>
         <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
           <input 
             type="text" 
             value={textInput} 
             onChange={e => setTextInput(e.target.value)} 
-            placeholder="Type state or use dictation..."
+            placeholder={selectedMatch ? "Add tactical notes (e.g. dew present, short boundary)..." : "Type state or use dictation..."}
             style={{ paddingRight: '40px' }}
           />
           <button 
@@ -111,12 +211,12 @@ export default function OmniInput({ onSubmit, isLoading }: OmniInputProps) {
       </div>
 
       <div style={{ position: 'relative', marginBottom: 'var(--spacing-md)' }}>
-        <label className="caption-uppercase" style={{ display: 'block', marginBottom: 'var(--spacing-xs)' }}>Live URL (Cricbuzz/ESPN)</label>
+        <label className="caption-uppercase" style={{ display: 'block', marginBottom: 'var(--spacing-xs)' }}>Live Match URL (Overrides Grounding)</label>
         <input 
           type="text" 
           value={urlContext} 
           onChange={e => setUrlContext(e.target.value)} 
-          placeholder="https://"
+          placeholder="https://www.espncricinfo.com/..."
         />
       </div>
 
