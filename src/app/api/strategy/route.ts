@@ -40,26 +40,41 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // 1. Agent 1: Data Analyst (gemini-2.5-flash) - Scrapes URL/Image & uses tools
+    // 1. Agent 1: Data Analyst (gemini-2.5-flash) - Google Search Grounding only (no custom function calls)
     const analystChat = ai.chats.create({
       model: 'gemini-2.5-flash',
       config: {
-        tools: [{ googleSearch: {} }, { functionDeclarations: [calculateWinProbabilityDeclaration] }],
-        systemInstruction: 'You are the Data Analyst. Use Google Search to fetch live match state details. Extract match state from text, image, or URL. Then use your tools to provide win probabilities and counterfactuals.'
+        tools: [{ googleSearch: {} }],
+        systemInstruction: 'You are the Data Analyst. Use Google Search to fetch live match state details. Extract match state from text, image, or URL. Compile a precise report containing squads, latest score, and environment factors.'
       }
     });
 
-    let analystResponse = await analystChat.sendMessage({ message: parts });
-    let analystSummary = '';
+    const analystResponse = await analystChat.sendMessage({ message: parts });
+    const analystSummary = analystResponse.text || 'Context analyzed.';
 
-    if (analystResponse.functionCalls && analystResponse.functionCalls.length > 0) {
-      const call = analystResponse.functionCalls[0];
+    // 2. Agent 2: Lead Strategist (gemini-2.5-pro) - Proposes strategy + uses Function Calling (calculateWinProbability)
+    const strategistChat = ai.chats.create({
+      model: 'gemini-2.5-pro',
+      config: {
+        tools: [{ functionDeclarations: [calculateWinProbabilityDeclaration] }],
+        systemInstruction: 'You are a high-conviction IPL captain. You speak in raw cricket vernacular. Call the calculateWinProbability tool to get match probability statistics, then propose your tactical play based on the Analyst report.'
+      }
+    });
+
+    let strategyResponse = await strategistChat.sendMessage({
+      message: 'Initial state: ' + payload.textInput + '\nData Analyst Report: ' + analystSummary + '\nPropose your play.'
+    });
+
+    let liveAnalyticsContext = '';
+    if (strategyResponse.functionCalls && strategyResponse.functionCalls.length > 0) {
+      const call = strategyResponse.functionCalls[0];
       let toolResult = {};
       if (call.name === 'calculateWinProbability') {
         toolResult = await calculateWinProbability(call.args as any);
+        liveAnalyticsContext = '\n[Real-time Win Analytics]: ' + JSON.stringify(toolResult);
       }
       
-      analystResponse = await analystChat.sendMessage({
+      strategyResponse = await strategistChat.sendMessage({
         message: [{
           functionResponse: {
             name: call.name,
@@ -67,25 +82,10 @@ export async function POST(req: NextRequest) {
           }
         }]
       });
-      analystSummary = analystResponse.text || 'Analytics compiled successfully.';
-    } else {
-      analystSummary = analystResponse.text || 'No tools invoked. Context analyzed.';
     }
+    const initialPlay = strategyResponse.text + liveAnalyticsContext;
 
-    // 2. Agent 2: Lead Strategist (gemini-2.5-pro) - Proposes strategy
-    const strategistChat = ai.chats.create({
-      model: 'gemini-2.5-pro',
-      config: {
-        systemInstruction: 'You are a high-conviction IPL captain. You speak in raw cricket vernacular. Given the match state and analytics, propose the best tactical play.'
-      }
-    });
-
-    const strategyResponse = await strategistChat.sendMessage({
-      message: 'Initial state: ' + payload.textInput + '\\nAnalytics: ' + analystSummary + '\\nPropose your play.'
-    });
-    const initialPlay = strategyResponse.text;
-
-    // 3. Agent 3: Devil\\'s Advocate (gemini-2.5-flash) - Challenges
+    // 3. Agent 3: Devil\'s Advocate (gemini-2.5-flash) - Challenges
     const advocateChat = ai.chats.create({
       model: 'gemini-2.5-flash',
       config: {
@@ -94,13 +94,13 @@ export async function POST(req: NextRequest) {
     });
 
     const challengeResponse = await advocateChat.sendMessage({
-      message: 'Captain proposed: ' + initialPlay + '\\nChallenge this play.'
+      message: 'Captain proposed: ' + initialPlay + '\nChallenge this play.'
     });
     const dissent = challengeResponse.text;
 
     // 4. Final Arbitration (Lead Strategist) - Resolves and outputs JSON
     const finalResponse = await strategistChat.sendMessage({
-      message: "Devil's Advocate says: " + dissent + "\\nResolve this, explain your final commanderReasoning, and return the final JSON strictly matching the schema.",
+      message: "Devil's Advocate says: " + dissent + "\nResolve this objection, explain your final commanderReasoning, incorporate counterfactual analytics if applicable, and return the final JSON strictly matching the schema.",
       config: {
         responseMimeType: 'application/json',
         responseSchema: responseSchema

@@ -5,10 +5,11 @@ import { MultimodalPayload } from '@/lib/types';
 
 interface OmniInputProps {
   onSubmit: (payload: MultimodalPayload) => void;
+  onMatchSelect: (match: any, onStrike: string, bowler: string) => void;
   isLoading: boolean;
 }
 
-export default function OmniInput({ onSubmit, isLoading }: OmniInputProps) {
+export default function OmniInput({ onSubmit, onMatchSelect, isLoading }: OmniInputProps) {
   const [textInput, setTextInput] = useState('');
   const [urlContext, setUrlContext] = useState('');
   const [imageBase64, setImageBase64] = useState<string>('');
@@ -42,8 +43,25 @@ export default function OmniInput({ onSubmit, isLoading }: OmniInputProps) {
 
   const handleSelectMatch = (match: any) => {
     setSelectedMatch(match);
-    setOnStrike(match.battingSquad && match.battingSquad[0] ? match.battingSquad[0] : '');
-    setBowler(match.bowlingSquad && match.bowlingSquad[0] ? match.bowlingSquad[0] : '');
+    const initialOnStrike = match.battingSquad && match.battingSquad[0] ? match.battingSquad[0] : '';
+    const initialBowler = match.bowlingSquad && match.bowlingSquad[0] ? match.bowlingSquad[0] : '';
+    setOnStrike(initialOnStrike);
+    setBowler(initialBowler);
+    onMatchSelect(match, initialOnStrike, initialBowler);
+  };
+
+  const handleOnStrikeChange = (val: string) => {
+    setOnStrike(val);
+    if (selectedMatch) {
+      onMatchSelect(selectedMatch, val, bowler);
+    }
+  };
+
+  const handleBowlerChange = (val: string) => {
+    setBowler(val);
+    if (selectedMatch) {
+      onMatchSelect(selectedMatch, onStrike, val);
+    }
   };
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -134,7 +152,7 @@ export default function OmniInput({ onSubmit, isLoading }: OmniInputProps) {
 
       {liveMatches.length > 0 && (
         <div style={{ position: 'relative', marginBottom: 'var(--spacing-md)' }}>
-          <label className="caption-uppercase" style={{ display: 'block', marginBottom: 'var(--spacing-xs)' }}>Select Live IPL Match</label>
+          <label className="caption-uppercase" style={{ display: 'block', marginBottom: 'var(--spacing-xs)' }}>Select Live Match</label>
           <select 
             onChange={(e) => {
               const match = liveMatches.find(m => m.id === e.target.value);
@@ -152,16 +170,12 @@ export default function OmniInput({ onSubmit, isLoading }: OmniInputProps) {
       )}
 
       {selectedMatch && (
-        <div style={{ border: '1px solid var(--hairline)', padding: '16px', marginBottom: 'var(--spacing-md)', backgroundColor: '#050505' }}>
-          <div style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--primary)', marginBottom: '4px' }}>LIVE SCORECARD</div>
-          <div style={{ fontSize: '15px', fontFamily: 'var(--font-display)', letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '4px' }}>{selectedMatch.teams}</div>
-          <div style={{ fontSize: '14px', fontFamily: 'var(--font-mono)', marginBottom: '8px' }}>{selectedMatch.liveScore}</div>
-          <div style={{ fontSize: '12px', fontFamily: 'var(--font-text)', color: 'var(--muted)', fontStyle: 'italic', marginBottom: '12px' }}>{selectedMatch.status}</div>
-
+        <div style={{ border: '1px solid var(--hairline-strong)', padding: '16px', marginBottom: 'var(--spacing-md)', backgroundColor: '#050505' }}>
+          <div style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--primary)', marginBottom: '4px' }}>Match Variables Setup</div>
           <div className="grid grid-2">
             <div>
               <label className="caption-uppercase" style={{ display: 'block', marginBottom: '4px', fontSize: '10px' }}>Batsman On Strike</label>
-              <select value={onStrike} onChange={e => setOnStrike(e.target.value)}>
+              <select value={onStrike} onChange={e => handleOnStrikeChange(e.target.value)}>
                 {selectedMatch.battingSquad.map((player: string) => (
                   <option key={player} value={player}>{player}</option>
                 ))}
@@ -169,7 +183,7 @@ export default function OmniInput({ onSubmit, isLoading }: OmniInputProps) {
             </div>
             <div>
               <label className="caption-uppercase" style={{ display: 'block', marginBottom: '4px', fontSize: '10px' }}>Active Bowler</label>
-              <select value={bowler} onChange={e => setBowler(e.target.value)}>
+              <select value={bowler} onChange={e => handleBowlerChange(e.target.value)}>
                 {selectedMatch.bowlingSquad.map((player: string) => (
                   <option key={player} value={player}>{player}</option>
                 ))}
@@ -180,13 +194,13 @@ export default function OmniInput({ onSubmit, isLoading }: OmniInputProps) {
       )}
 
       <div style={{ position: 'relative', marginBottom: 'var(--spacing-md)' }}>
-        <label className="caption-uppercase" style={{ display: 'block', marginBottom: 'var(--spacing-xs)' }}>Match State / Custom Context</label>
+        <label className="caption-uppercase" style={{ display: 'block', marginBottom: 'var(--spacing-xs)' }}>Tactical Overrides / State Context</label>
         <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
           <input 
             type="text" 
             value={textInput} 
             onChange={e => setTextInput(e.target.value)} 
-            placeholder={selectedMatch ? "Add tactical notes (e.g. dew present, short boundary)..." : "Type state or use dictation..."}
+            placeholder={selectedMatch ? "Add custom parameters (e.g. dew present, short boundary)..." : "Type state or use dictation..."}
             style={{ paddingRight: '40px' }}
           />
           <button 

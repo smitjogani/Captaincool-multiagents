@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import OmniInput from './components/OmniInput';
 import TacticalDisplay from './components/TacticalDisplay';
+import MatchCenter from './components/MatchCenter';
 import TerminalLog from './components/TerminalLog';
 import { MultimodalPayload, EngineResponse } from '@/lib/types';
 
@@ -10,6 +11,17 @@ export default function Home() {
   const [strategy, setStrategy] = useState<EngineResponse | null>(null);
   const [logs, setLogs] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+
+  // Live match state
+  const [selectedMatch, setSelectedMatch] = useState<any | null>(null);
+  const [onStrike, setOnStrike] = useState('');
+  const [bowler, setBowler] = useState('');
+
+  const handleMatchSelect = (match: any, strikePlayer: string, bowlPlayer: string) => {
+    setSelectedMatch(match);
+    setOnStrike(strikePlayer);
+    setBowler(bowlPlayer);
+  };
 
   const handleStrategyRequest = async (payload: MultimodalPayload) => {
     setIsLoading(true);
@@ -20,7 +32,7 @@ export default function Home() {
 
     try {
       addLog("Agent 1 (Data Analyst): Ingesting OmniPayload (Text/URL/Image)...");
-      addLog("Agent 1 (Data Analyst): Calculating win probability & counterfactuals...");
+      addLog("Agent 1 (Data Analyst): Grounding live state via Google Search...");
       
       const response = await fetch('/api/strategy', {
         method: 'POST',
@@ -32,10 +44,11 @@ export default function Home() {
         throw new Error('API error: ' + response.statusText);
       }
 
-      addLog("Agent 1 (Data Analyst): Report compiled.");
-      addLog("Agent 2 (Lead Strategist): Proposing initial play...");
-      addLog("Agent 3 (Devil's Advocate): Challenging the strategy...");
-      addLog("Agent 2 (Lead Strategist): Resolving objection & finalizing decision.");
+      addLog("Agent 1 (Data Analyst): Compilation report synced.");
+      addLog("Agent 2 (Lead Strategist): Executing win probability function call tool...");
+      addLog("Agent 2 (Lead Strategist): Proposing initial tactical match strategy...");
+      addLog("Agent 3 (Devil's Advocate): Objecting based on environmental conditions...");
+      addLog("Agent 2 (Lead Strategist): Resolving conflict, finalizing response...");
 
       const data: EngineResponse = await response.json();
       setStrategy(data);
@@ -64,10 +77,16 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="container">
-        <div className="grid grid-2 mt-xl">
+      <div className="container" style={{ marginTop: 'var(--spacing-xl)' }}>
+        {selectedMatch && (
+          <div style={{ marginBottom: 'var(--spacing-xl)' }}>
+            <MatchCenter match={selectedMatch} onStrike={onStrike} bowler={bowler} />
+          </div>
+        )}
+
+        <div className="grid grid-2">
           <div>
-            <OmniInput onSubmit={handleStrategyRequest} isLoading={isLoading} />
+            <OmniInput onSubmit={handleStrategyRequest} onMatchSelect={handleMatchSelect} isLoading={isLoading} />
             <div className="mt-xl">
               <TerminalLog logs={logs} />
             </div>
