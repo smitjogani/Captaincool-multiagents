@@ -45,12 +45,18 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // 1. Agent 1: Data Analyst (gemini-2.5-flash) - Google Search Grounding only (no custom function calls)
+    // 1. Agent 1: Data Analyst (gemini-2.5-flash) - Google Search Grounding only
+    let systemInstruction = 'You are the Data Analyst. Use Google Search to fetch live match state details. Extract match state from text, image, or URL. Compile a precise report containing squads, latest score, and environment factors.';
+    
+    if (payload.urlContext && payload.urlContext.trim() !== '') {
+      systemInstruction = 'You are the Data Analyst. A CRITICAL LIVE URL OVERRIDE has been provided: ' + payload.urlContext + '. You MUST prioritize using Google Search to explicitly retrieve the current scorecard, status, and player performance statistics directly hosted at this URL. Compile a precise report containing these direct match facts.';
+    }
+
     const analystChat = ai.chats.create({
       model: 'gemini-2.5-flash',
       config: {
         tools: [{ googleSearch: {} }],
-        systemInstruction: 'You are the Data Analyst. Use Google Search to fetch live match state details. Extract match state from text, image, or URL. Compile a precise report containing squads, latest score, and environment factors.'
+        systemInstruction: systemInstruction
       }
     });
 
