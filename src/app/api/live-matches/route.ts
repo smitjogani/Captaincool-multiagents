@@ -32,10 +32,13 @@ const liveMatchesSchema: Schema = {
 
 export async function GET() {
   try {
+    const now = new Date();
+    const istString = now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" });
+
     // Step 1: Perform dynamic search grounding (No JSON constraints to ensure maximum search fidelity)
     const searchResponse = await ai.models.generateContent({
       model: 'gemini-2.5-flash',
-      contents: 'Search Cricbuzz or ESPN Cricinfo for any active, ongoing, or very recent IPL cricket matches playing today. Retrieve their match teams, live scores, status, venue, batsman/bowler detailed stats, over details, and the full batting and bowling squad rosters currently playing.',
+      contents: `Search Cricbuzz or ESPN Cricinfo for any active, ongoing, or very recent IPL cricket matches playing right now today. The current Indian Standard Time (IST) is ${istString}. Retrieve their exact real-time scores, status, venue, batsman/bowler detailed stats, over details, and the full batting and bowling squad rosters currently playing at this moment.`,
       config: {
         tools: [{ googleSearch: {} }]
       }
