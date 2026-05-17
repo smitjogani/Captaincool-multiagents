@@ -102,23 +102,24 @@ button:disabled {
 
 /* Inputs */
 input, select, textarea {
-  font-family: var(--font-text);
-  background-color: transparent;
-  border: none;
-  border-bottom: 1px solid var(--hairline-strong);
+  font-family: var(--font-mono);
+  background-color: #0a0a0a;
+  border: 1px solid var(--hairline-strong);
   color: var(--on-dark);
-  padding: 12px 0px;
+  padding: 12px 16px;
   height: 44px;
   border-radius: 0;
   width: 100%;
   box-sizing: border-box;
-  font-size: 16px;
+  font-size: 14px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-input::placeholder { color: var(--muted); }
+input::placeholder { color: var(--muted-soft); }
 input:focus, select:focus, textarea:focus {
   outline: none;
-  border-bottom-color: var(--primary);
+  border-color: var(--on-dark);
+  background-color: #101010;
 }
 
 /* Checkbox specific override to avoid hiding it completely */

@@ -94,10 +94,11 @@ export default function OmniInput({ onSubmit, isLoading }: OmniInputProps) {
             onClick={toggleVoiceDictation} 
             style={{ 
               position: 'absolute', 
-              right: 0, 
+              top: '1px',
+              right: '1px', 
               border: 'none', 
-              padding: '0 10px', 
-              height: '44px',
+              padding: '0 12px', 
+              height: '42px',
               backgroundColor: 'transparent',
               color: isListening ? '#d4a017' : 'var(--primary)',
               minWidth: 'auto',
