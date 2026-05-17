@@ -54,14 +54,17 @@ export default function Home() {
         <div className="wordmark">CAPTAIN COOL</div>
       </nav>
       
-      <div className="container">
-        <div style={{ padding: 'var(--spacing-section) 0', textAlign: 'center' }}>
+      <div style={{ position: 'relative', width: '100%', height: '400px', backgroundColor: '#000000', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <img src="/hero-bg.png" alt="Captain Cool Stadium" style={{ position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', opacity: 0.4 }} />
+        <div style={{ position: 'relative', zIndex: 5, textAlign: 'center' }}>
           <h1 className="display-xl mb-md">THE TACTICAL ADVANTAGE</h1>
           <p className="body-md" style={{ color: 'var(--muted)', maxWidth: '600px', margin: '0 auto' }}>
             A multi-agent match strategist analyzing live conditions, engineered with Google Gemini.
           </p>
         </div>
+      </div>
 
+      <div className="container">
         <div className="grid grid-2 mt-xl">
           <div>
             <OmniInput onSubmit={handleStrategyRequest} isLoading={isLoading} />
