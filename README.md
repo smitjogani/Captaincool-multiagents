@@ -4,6 +4,8 @@
 
 Styled in a premium, responsive **Miro-style visual whiteboard architecture**, the workspace places crucial real-time stats and visual fielder configurations directly at your fingertips.
 
+Live URL : https://captaincool-multiagents-3fbfhkj77-smits-projects-a19a4d08.vercel.app/
+
 ---
 
 ## 🚀 Key Architectural Features
