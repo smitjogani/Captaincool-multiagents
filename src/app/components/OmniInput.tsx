@@ -5,7 +5,7 @@ import { MultimodalPayload } from '@/lib/types';
 
 interface OmniInputProps {
   onSubmit: (payload: MultimodalPayload) => void;
-  onMatchSelect: (match: any, onStrike: string, bowler: string) => void;
+  onMatchSelect: (match: any, onStrike: string, nonStrike: string, bowler: string) => void;
   isLoading: boolean;
 }
 
@@ -21,6 +21,7 @@ export default function OmniInput({ onSubmit, onMatchSelect, isLoading }: OmniIn
   const [selectedMatch, setSelectedMatch] = useState<any | null>(null);
   const [isFetchingMatches, setIsFetchingMatches] = useState(false);
   const [onStrike, setOnStrike] = useState('');
+  const [nonStrike, setNonStrike] = useState('');
   const [bowler, setBowler] = useState('');
 
   const fetchLiveMatches = async () => {
@@ -44,23 +45,32 @@ export default function OmniInput({ onSubmit, onMatchSelect, isLoading }: OmniIn
   const handleSelectMatch = (match: any) => {
     setSelectedMatch(match);
     const initialOnStrike = match.battingSquad && match.battingSquad[0] ? match.battingSquad[0] : '';
+    const initialNonStrike = match.battingSquad && match.battingSquad[1] ? match.battingSquad[1] : '';
     const initialBowler = match.bowlingSquad && match.bowlingSquad[0] ? match.bowlingSquad[0] : '';
     setOnStrike(initialOnStrike);
+    setNonStrike(initialNonStrike);
     setBowler(initialBowler);
-    onMatchSelect(match, initialOnStrike, initialBowler);
+    onMatchSelect(match, initialOnStrike, initialNonStrike, initialBowler);
   };
 
   const handleOnStrikeChange = (val: string) => {
     setOnStrike(val);
     if (selectedMatch) {
-      onMatchSelect(selectedMatch, val, bowler);
+      onMatchSelect(selectedMatch, val, nonStrike, bowler);
+    }
+  };
+
+  const handleNonStrikeChange = (val: string) => {
+    setNonStrike(val);
+    if (selectedMatch) {
+      onMatchSelect(selectedMatch, onStrike, val, bowler);
     }
   };
 
   const handleBowlerChange = (val: string) => {
     setBowler(val);
     if (selectedMatch) {
-      onMatchSelect(selectedMatch, onStrike, val);
+      onMatchSelect(selectedMatch, onStrike, nonStrike, val);
     }
   };
 
@@ -131,6 +141,7 @@ export default function OmniInput({ onSubmit, onMatchSelect, isLoading }: OmniIn
         ' | Over Details: ' + (selectedMatch.overDetails || 'N/A') +
         ' | Bowler Details: ' + (selectedMatch.bowlerDetails || 'N/A') +
         ' | Batsman On Strike: ' + onStrike +
+        ' | Non-Strike Batsman: ' + nonStrike +
         ' | Active Bowler: ' + bowler +
         (textInput ? ' | Strategic override: ' + textInput : '');
     }
@@ -173,16 +184,28 @@ export default function OmniInput({ onSubmit, onMatchSelect, isLoading }: OmniIn
 
       {selectedMatch && (
         <div style={{ border: '1px solid var(--hairline-strong)', padding: '16px', marginBottom: 'var(--spacing-md)', backgroundColor: '#050505' }}>
-          <div style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--primary)', marginBottom: '4px' }}>Match Variables Setup</div>
-          <div className="grid grid-2">
-            <div>
-              <label className="caption-uppercase" style={{ display: 'block', marginBottom: '4px', fontSize: '10px' }}>Batsman On Strike</label>
-              <select value={onStrike} onChange={e => handleOnStrikeChange(e.target.value)}>
-                {selectedMatch.battingSquad.map((player: string) => (
-                  <option key={player} value={player}>{player}</option>
-                ))}
-              </select>
+          <div style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--primary)', marginBottom: '8px' }}>Match Variables Setup</div>
+          
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <div className="grid grid-2">
+              <div>
+                <label className="caption-uppercase" style={{ display: 'block', marginBottom: '4px', fontSize: '10px' }}>Batsman On Strike</label>
+                <select value={onStrike} onChange={e => handleOnStrikeChange(e.target.value)}>
+                  {selectedMatch.battingSquad.map((player: string) => (
+                    <option key={player} value={player}>{player}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="caption-uppercase" style={{ display: 'block', marginBottom: '4px', fontSize: '10px' }}>Non-Strike Batsman</label>
+                <select value={nonStrike} onChange={e => handleNonStrikeChange(e.target.value)}>
+                  {selectedMatch.battingSquad.map((player: string) => (
+                    <option key={player} value={player}>{player}</option>
+                  ))}
+                </select>
+              </div>
             </div>
+
             <div>
               <label className="caption-uppercase" style={{ display: 'block', marginBottom: '4px', fontSize: '10px' }}>Active Bowler</label>
               <select value={bowler} onChange={e => handleBowlerChange(e.target.value)}>

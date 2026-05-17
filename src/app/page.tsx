@@ -15,11 +15,13 @@ export default function Home() {
   // Live match state
   const [selectedMatch, setSelectedMatch] = useState<any | null>(null);
   const [onStrike, setOnStrike] = useState('');
+  const [nonStrike, setNonStrike] = useState('');
   const [bowler, setBowler] = useState('');
 
-  const handleMatchSelect = (match: any, strikePlayer: string, bowlPlayer: string) => {
+  const handleMatchSelect = (match: any, strikePlayer: string, nonStrikePlayer: string, bowlPlayer: string) => {
     setSelectedMatch(match);
     setOnStrike(strikePlayer);
+    setNonStrike(nonStrikePlayer);
     setBowler(bowlPlayer);
   };
 
@@ -80,7 +82,7 @@ export default function Home() {
       <div className="container" style={{ marginTop: 'var(--spacing-xl)' }}>
         {selectedMatch && (
           <div style={{ marginBottom: 'var(--spacing-xl)' }}>
-            <MatchCenter match={selectedMatch} onStrike={onStrike} bowler={bowler} />
+            <MatchCenter match={selectedMatch} onStrike={onStrike} nonStrike={nonStrike} bowler={bowler} />
           </div>
         )}
 

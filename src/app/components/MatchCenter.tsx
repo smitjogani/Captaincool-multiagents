@@ -3,10 +3,11 @@ import React from 'react';
 interface MatchCenterProps {
   match: any;
   onStrike: string;
+  nonStrike: string;
   bowler: string;
 }
 
-export default function MatchCenter({ match, onStrike, bowler }: MatchCenterProps) {
+export default function MatchCenter({ match, onStrike, nonStrike, bowler }: MatchCenterProps) {
   if (!match) return null;
 
   return (
@@ -32,7 +33,7 @@ export default function MatchCenter({ match, onStrike, bowler }: MatchCenterProp
         </div>
       </div>
 
-      {/* Live Bowler & Over Details (Cricbuzz Widgets) */}
+      {/* Live Bowler & Over Details */}
       <div className="grid grid-2" style={{ gap: 'var(--spacing-md)', marginBottom: 'var(--spacing-lg)', backgroundColor: '#070707', border: '1px solid var(--hairline-strong)', padding: '16px' }}>
         <div>
           <div style={{ fontSize: '10px', fontFamily: 'var(--font-mono)', color: 'var(--primary)', marginBottom: '6px', textTransform: 'uppercase' }}>Over & Run-Rate Progress</div>
@@ -53,11 +54,13 @@ export default function MatchCenter({ match, onStrike, bowler }: MatchCenterProp
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--hairline)', paddingBottom: 'var(--spacing-xs)', marginBottom: 'var(--spacing-sm)' }}>
             <span className="caption-uppercase" style={{ fontSize: '11px', color: 'var(--on-dark)' }}>Batting Squad</span>
-            <span style={{ fontSize: '9px', fontFamily: 'var(--font-mono)', color: 'var(--muted)' }}>ACTIVE BATSMAN HIGHLIGHTED</span>
+            <span style={{ fontSize: '9px', fontFamily: 'var(--font-mono)', color: 'var(--muted)' }}>ACTIVE PLAYERS HIGHLIGHTED</span>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
             {match.battingSquad.map((player: string) => {
-              const isActive = player === onStrike;
+              const isStrike = player === onStrike;
+              const isNonStrike = player === nonStrike;
+              const isActive = isStrike || isNonStrike;
               return (
                 <div 
                   key={player} 
@@ -73,7 +76,8 @@ export default function MatchCenter({ match, onStrike, bowler }: MatchCenterProp
                   }}
                 >
                   <span>{player}</span>
-                  {isActive && <span style={{ fontSize: '10px', color: 'var(--primary)' }}>★ ON STRIKE</span>}
+                  {isStrike && <span style={{ fontSize: '10px', color: 'var(--primary)' }}>★ STRIKE</span>}
+                  {isNonStrike && <span style={{ fontSize: '10px', color: 'var(--muted)' }}>☆ NON-STRIKE</span>}
                 </div>
               );
             })}
