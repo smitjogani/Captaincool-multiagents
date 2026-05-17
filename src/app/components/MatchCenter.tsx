@@ -16,6 +16,7 @@ export default function MatchCenter({ match, onStrike, bowler }: MatchCenterProp
         <div style={{ fontSize: '10px', fontFamily: 'var(--font-mono)', color: 'var(--muted-soft)' }}>ESPNCricinfo / Cricbuzz Sync</div>
       </div>
 
+      {/* Main Scorecard */}
       <div style={{ textAlign: 'center', marginBottom: 'var(--spacing-lg)' }}>
         <div style={{ fontSize: '12px', fontFamily: 'var(--font-mono)', color: 'var(--muted)', marginBottom: 'var(--spacing-xs)', textTransform: 'uppercase' }}>
           {match.venue || 'International Arena'}
@@ -26,11 +27,28 @@ export default function MatchCenter({ match, onStrike, bowler }: MatchCenterProp
         <div style={{ fontSize: '20px', fontFamily: 'var(--font-mono)', color: 'var(--on-dark)', marginBottom: 'var(--spacing-xs)' }}>
           {match.liveScore}
         </div>
-        <div style={{ fontSize: '13px', fontFamily: 'var(--font-text)', color: 'var(--muted)', fontStyle: 'italic' }}>
+        <div style={{ fontSize: '13px', fontFamily: 'var(--font-text)', color: 'var(--muted)', fontStyle: 'italic', marginBottom: 'var(--spacing-md)' }}>
           {match.status}
         </div>
       </div>
 
+      {/* Live Bowler & Over Details (Cricbuzz Widgets) */}
+      <div className="grid grid-2" style={{ gap: 'var(--spacing-md)', marginBottom: 'var(--spacing-lg)', backgroundColor: '#070707', border: '1px solid var(--hairline-strong)', padding: '16px' }}>
+        <div>
+          <div style={{ fontSize: '10px', fontFamily: 'var(--font-mono)', color: 'var(--primary)', marginBottom: '6px', textTransform: 'uppercase' }}>Over & Run-Rate Progress</div>
+          <div style={{ fontSize: '13px', fontFamily: 'var(--font-mono)', color: 'var(--on-dark)' }}>
+            {match.overDetails || 'Calculating over-by-over analysis...'}
+          </div>
+        </div>
+        <div>
+          <div style={{ fontSize: '10px', fontFamily: 'var(--font-mono)', color: 'var(--primary)', marginBottom: '6px', textTransform: 'uppercase' }}>Bowler Spell / Figures</div>
+          <div style={{ fontSize: '13px', fontFamily: 'var(--font-mono)', color: 'var(--on-dark)' }}>
+            {match.bowlerDetails || 'Fetching bowler spells...'}
+          </div>
+        </div>
+      </div>
+
+      {/* Team Roster & Selections */}
       <div className="grid grid-2" style={{ gap: 'var(--spacing-lg)' }}>
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--hairline)', paddingBottom: 'var(--spacing-xs)', marginBottom: 'var(--spacing-sm)' }}>

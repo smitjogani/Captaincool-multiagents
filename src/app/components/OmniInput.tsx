@@ -128,6 +128,8 @@ export default function OmniInput({ onSubmit, onMatchSelect, isLoading }: OmniIn
         ' | Score: ' + selectedMatch.liveScore + 
         ' | Status: ' + selectedMatch.status + 
         ' | Venue: ' + (selectedMatch.venue || 'N/A') +
+        ' | Over Details: ' + (selectedMatch.overDetails || 'N/A') +
+        ' | Bowler Details: ' + (selectedMatch.bowlerDetails || 'N/A') +
         ' | Batsman On Strike: ' + onStrike +
         ' | Active Bowler: ' + bowler +
         (textInput ? ' | Strategic override: ' + textInput : '');
