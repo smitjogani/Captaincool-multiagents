@@ -9,6 +9,8 @@ export interface EngineResponse {
   reasoning: string;
   dissentingOpinion: string;
   commanderReasoning: string; // The final resolution reasoning
+  fieldingSetupName?: string;
+  fieldingPositions?: string[];
 }
 
 export interface AnalyticsData {

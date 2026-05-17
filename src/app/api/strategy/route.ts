@@ -11,9 +11,14 @@ const responseSchema: Schema = {
     nextDecision: { type: Type.STRING },
     reasoning: { type: Type.STRING },
     dissentingOpinion: { type: Type.STRING },
-    commanderReasoning: { type: Type.STRING }
+    commanderReasoning: { type: Type.STRING },
+    fieldingSetupName: { type: Type.STRING },
+    fieldingPositions: {
+      type: Type.ARRAY,
+      items: { type: Type.STRING }
+    }
   },
-  required: ['nextDecision', 'reasoning', 'dissentingOpinion', 'commanderReasoning']
+  required: ['nextDecision', 'reasoning', 'dissentingOpinion', 'commanderReasoning', 'fieldingSetupName', 'fieldingPositions']
 };
 
 export async function POST(req: NextRequest) {
@@ -31,7 +36,7 @@ export async function POST(req: NextRequest) {
       const base64Data = payload.imageBase64.split(',')[1] || payload.imageBase64;
       const mimeMatch = payload.imageBase64.match(/^data:([^;]+);/);
       const mimeType = mimeMatch ? mimeMatch[1] : 'image/jpeg';
-      
+
       parts.push({
         inlineData: {
           mimeType: mimeType,
@@ -73,7 +78,7 @@ export async function POST(req: NextRequest) {
         toolResult = await calculateWinProbability(call.args as any);
         liveAnalyticsContext = '\n[Real-time Win Analytics]: ' + JSON.stringify(toolResult);
       }
-      
+
       strategyResponse = await strategistChat.sendMessage({
         message: [{
           functionResponse: {
@@ -100,7 +105,8 @@ export async function POST(req: NextRequest) {
 
     // 4. Final Arbitration (Lead Strategist) - Resolves and outputs JSON
     const finalResponse = await strategistChat.sendMessage({
-      message: "Devil's Advocate says: " + dissent + "\nResolve this objection, explain your final commanderReasoning, incorporate counterfactual analytics if applicable, and return the final JSON strictly matching the schema.",
+      message: "Devil's Advocate says: " + dissent + "\nResolve this objection, explain your final commanderReasoning, select a suitable fieldingSetupName (e.g. 'Attacking Powerplay Ring' or 'Spin Trap (Off-side Heavy)' or 'Death Overs Boundary Block') and choose 5 to 9 active fieldingPositions from this exact list of valid strings:\n" +
+        "['slip', 'gully', 'point', 'cover', 'mid-off', 'wicket-keeper', 'mid-on', 'mid-wicket', 'square-leg', 'fine-leg', 'third-man', 'deep-point', 'deep-cover', 'long-off', 'long-on', 'deep-mid-wicket', 'deep-square-leg', 'deep-fine-leg']\n\nReturn the final JSON strictly matching the schema.",
       config: {
         responseMimeType: 'application/json',
         responseSchema: responseSchema

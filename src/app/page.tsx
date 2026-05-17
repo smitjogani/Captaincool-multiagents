@@ -87,32 +87,8 @@ export default function Home() {
         </div>
       </header>
       
-      {/* Miro Stark White Hero Band */}
-      <section style={{ padding: '80px 0 60px 0', textAlign: 'center', backgroundColor: 'var(--canvas)', overflow: 'hidden' }}>
-        <div className="container">
-          <div style={{ maxWidth: '850px', margin: '0 auto' }}>
-            <h1 className="display-xl" style={{ marginBottom: 'var(--spacing-md)' }}>
-              See how captains get great done.
-            </h1>
-            <p className="body-md" style={{ color: 'var(--slate)', fontSize: '19px', maxWidth: '640px', margin: '0 auto var(--spacing-xl) auto', lineHeight: 1.5 }}>
-              Engineered on Google Gemini. A collaborative visual workspace where Data Analyst, Strategist, and Devil's Advocate agents align live cricket decisions.
-            </p>
-          </div>
-
-          {/* Whiteboard stadium mockup illustration */}
-          <div style={{ maxWidth: '960px', margin: '0 auto', padding: '8px', backgroundColor: 'var(--canvas)', border: '1px solid var(--hairline-soft)', borderRadius: '24px', boxShadow: 'rgba(5, 0, 56, 0.06) 0px 4px 12px 0px', position: 'relative' }}>
-            <div style={{ width: '100%', height: '360px', borderRadius: '16px', overflow: 'hidden', position: 'relative' }}>
-              <img src="/hero-bg.png" alt="Live Board Mockup" style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.85 }} />
-              <div style={{ position: 'absolute', top: '16px', left: '16px', backgroundColor: 'var(--brand-yellow)', color: 'var(--ink-deep)', padding: '6px 14px', borderRadius: '9999px', fontSize: '11px', fontWeight: 600, fontFamily: 'var(--font-mono)' }}>
-                WHITEBOARD: LIVE STADIUM INSIGHT
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Main Board Interactive Workspace Area */}
-      <main id="strategy-board" style={{ padding: 'var(--spacing-section) 0', backgroundColor: 'var(--surface)' }}>
+      <main id="strategy-board" style={{ padding: 'var(--spacing-xl) 0', backgroundColor: 'var(--surface)' }}>
         <div className="container">
           {selectedMatch && (
             <div style={{ marginBottom: 'var(--spacing-xl)' }}>
