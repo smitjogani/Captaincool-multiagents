@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { MultimodalPayload } from '@/lib/types';
 
 interface OmniInputProps {
@@ -41,6 +41,17 @@ export default function OmniInput({ onSubmit, onMatchSelect, isLoading }: OmniIn
       setIsFetchingMatches(false);
     }
   };
+
+  // Auto-fetch live matches every 5 minutes (300,000ms)
+  useEffect(() => {
+    fetchLiveMatches();
+
+    const intervalId = setInterval(() => {
+      fetchLiveMatches();
+    }, 300000);
+
+    return () => clearInterval(intervalId);
+  }, []);
 
   const handleSelectMatch = (match: any) => {
     setSelectedMatch(match);
@@ -152,7 +163,13 @@ export default function OmniInput({ onSubmit, onMatchSelect, isLoading }: OmniIn
   return (
     <form onSubmit={handleSubmit} className="card" style={{ position: 'relative' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--spacing-md)' }}>
-        <h3 className="display-sm" style={{ margin: 0 }}>OMNI INPUT</h3>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+          <h3 className="display-sm" style={{ margin: 0 }}>OMNI INPUT</h3>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '9px', color: 'var(--stone)', fontFamily: 'var(--font-mono)' }}>
+            <span style={{ width: '6px', height: '6px', backgroundColor: '#22c55e', borderRadius: '50%', display: 'inline-block', boxShadow: '0 0 6px #22c55e' }} />
+            <span>AUTO-SYNC ACTIVE (5M)</span>
+          </div>
+        </div>
         <button
           type="button"
           onClick={fetchLiveMatches}
