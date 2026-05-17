@@ -35,7 +35,7 @@ export default function Home() {
     try {
       addLog("Data Analyst: Ingesting match context parameters...");
       addLog("Data Analyst: Searching web for latest pitch reports & stats...");
-      
+
       const response = await fetch('/api/strategy', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -76,9 +76,7 @@ export default function Home() {
       <header style={{ height: '64px', borderBottom: '1px solid var(--hairline)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 var(--spacing-xxl)', backgroundColor: 'var(--canvas)', position: 'sticky', top: 0, zIndex: 100 }}>
         <div className="wordmark">CAPTAIN COOL</div>
         <nav style={{ display: 'flex', gap: '32px', fontSize: '14px', fontWeight: 500, color: 'var(--steel)' }}>
-          <a style={{ color: 'var(--ink-deep)', textDecoration: 'none' }} href="#strategy-board">Workspace Board</a>
-          <a style={{ textDecoration: 'none', color: 'inherit' }} href="#pricing">Multi-Agent System</a>
-          <a style={{ textDecoration: 'none', color: 'inherit' }} href="#solutions">Developer Details</a>
+          {/* <a style={{ color: 'var(--ink-deep)', textDecoration: 'none' }} href="#strategy-board">d</a> */}
         </nav>
         <div>
           <button style={{ height: '40px', padding: '0 20px', fontSize: '13px' }} onClick={() => document.getElementById('strategy-board')?.scrollIntoView({ behavior: 'smooth' })}>
@@ -86,7 +84,7 @@ export default function Home() {
           </button>
         </div>
       </header>
-      
+
       {/* Main Board Interactive Workspace Area */}
       <main id="strategy-board" style={{ padding: 'var(--spacing-xl) 0', backgroundColor: 'var(--surface)' }}>
         <div className="container">
@@ -110,7 +108,7 @@ export default function Home() {
           </div>
         </div>
       </main>
-      
+
       {/* Massive Miro Dark Footer */}
       <footer style={{ backgroundColor: 'var(--ink-deep)', color: 'var(--on-dark)', padding: 'var(--spacing-section) 0', marginTop: 'var(--spacing-section)' }}>
         <div className="container">
@@ -147,7 +145,7 @@ export default function Home() {
               </div>
             </div>
           </div>
-          
+
           <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 'var(--spacing-xl)', marginTop: 'var(--spacing-xl)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12px', color: 'var(--stone)' }}>
             <span>© 2026 Captain Cool AI Workspace. All rights reserved.</span>
             <span>Built on Google Gemini Stack.</span>
