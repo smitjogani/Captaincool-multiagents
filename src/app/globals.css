@@ -1,194 +1,293 @@
-@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400&family=JetBrains+Mono:wght@400&family=Saira+Condensed:wght@400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
 
 :root {
-  /* Colors */
-  --canvas: #000000;
-  --surface-soft: #0d0d0d;
-  --surface-card: #141414;
-  --surface-elevated: #1f1f1f;
-  --hairline: #262626;
-  --hairline-strong: #3a3a3a;
+  /* Miro Colors */
+  --brand-yellow: #ffd500;
+  --brand-yellow-deep: #e6c000;
+  --brand-blue: #050038;
+  --brand-blue-action: #4262ff;
   
-  --primary: #ffffff;
-  --on-dark: #ffffff;
-  --link: #c3d9f3;
+  --canvas: #ffffff;
+  --surface: #f9f9fb;
+  --surface-soft: #f4f4f7;
+  --hairline: #e1e1e6;
+  --hairline-soft: #f0f0f5;
+  --hairline-strong: #121212;
   
-  --body: #cccccc;
-  --body-strong: #e6e6e6;
-  --muted: #999999;
-  --muted-soft: #666666;
+  --ink: #121212;
+  --ink-deep: #050038;
+  --charcoal: #2e2e2e;
+  --slate: #5a5a65;
+  --steel: #7d7d8a;
+  --stone: #a1a1b0;
+  --muted-soft: #8e8e9f;
+  
+  /* Pastel Card Tints (whiteboard stickies) */
+  --pastel-yellow: #fffdf0;
+  --pastel-rose: #fff5f6;
+  --pastel-teal: #f0fdfa;
+  --pastel-coral: #fffaf5;
+  --pastel-purple: #f8f6ff;
 
   /* Typography */
-  --font-display: 'Saira Condensed', -apple-system, sans-serif;
-  --font-text: 'EB Garamond', serif;
+  --font-display: 'Outfit', sans-serif;
+  --font-text: 'Outfit', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  /* Spacing */
+  /* Spacing Scale */
   --spacing-xxs: 4px;
   --spacing-xs: 8px;
   --spacing-sm: 12px;
   --spacing-md: 16px;
-  --spacing-lg: 24px;
-  --spacing-xl: 40px;
-  --spacing-xxl: 64px;
-  --spacing-section: 120px;
+  --spacing-lg: 20px;
+  --spacing-xl: 24px;
+  --spacing-xxl: 32px;
+  --spacing-xxxl: 40px;
+  --spacing-section: 64px;
+  --spacing-hero: 96px;
+  
+  --primary: var(--ink);
+  --on-dark: #ffffff;
 }
 
 body {
   background-color: var(--canvas);
-  color: var(--body);
+  color: var(--ink);
   margin: 0;
   padding: 0;
   font-family: var(--font-text);
-  font-weight: 400;
   -webkit-font-smoothing: antialiased;
 }
 
 /* Typography Scale */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
-  text-transform: uppercase;
-  color: var(--on-dark);
-  font-weight: 400;
+  color: var(--ink-deep);
+  font-weight: 500;
   margin: 0;
 }
 
-.display-xl { font-size: 64px; line-height: 1.1; letter-spacing: 4px; }
-.display-lg { font-size: 48px; line-height: 1.15; letter-spacing: 3px; }
-.display-md { font-size: 32px; line-height: 1.2; letter-spacing: 2px; }
-.display-sm { font-size: 24px; line-height: 1.3; letter-spacing: 1.5px; }
+.display-xl {
+  font-size: 80px;
+  line-height: 1.05;
+  letter-spacing: -2px;
+}
 
-.title-md { font-family: var(--font-display); text-transform: uppercase; font-size: 20px; line-height: 1.3; letter-spacing: 1px; color: var(--on-dark); }
-.title-sm { font-family: var(--font-display); text-transform: uppercase; font-size: 16px; line-height: 1.3; letter-spacing: 1.5px; color: var(--on-dark); }
+.display-lg {
+  font-size: 60px;
+  line-height: 1.10;
+  letter-spacing: -1.5px;
+}
 
-.caption-uppercase { font-family: var(--font-mono); text-transform: uppercase; font-size: 11px; line-height: 1.4; letter-spacing: 2px; color: var(--muted); }
-.nav-link { font-family: var(--font-mono); text-transform: uppercase; font-size: 12px; line-height: 1.4; letter-spacing: 2px; color: var(--on-dark); text-decoration: none; }
+.display-md {
+  font-size: 36px;
+  line-height: 1.20;
+  letter-spacing: -0.5px;
+}
 
-.body-md { font-family: var(--font-text); font-size: 16px; line-height: 1.5; color: var(--body); }
-.body-sm { font-family: var(--font-text); font-size: 14px; line-height: 1.5; color: var(--body); }
+.display-sm {
+  font-size: 28px;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
 
-a { color: var(--link); text-decoration: underline; font-family: var(--font-text); }
-
-/* Buttons */
-button {
-  font-family: var(--font-mono);
-  background: transparent;
-  border: 1px solid var(--primary);
-  color: var(--primary);
-  border-radius: 9999px; /* pill-shaped */
-  padding: 14px 32px;
-  height: 44px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  font-size: 14px;
-  text-transform: uppercase;
-  letter-spacing: 2.5px;
+.body-md {
+  font-size: 16px;
+  line-height: 1.50;
   font-weight: 400;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
 }
 
-button:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  border-color: var(--muted);
-  color: var(--muted);
-}
-
-/* Inputs */
-input, select, textarea {
-  font-family: var(--font-mono);
-  background-color: #0a0a0a;
-  border: 1px solid var(--hairline-strong);
-  color: var(--on-dark);
-  padding: 12px 16px;
-  height: 44px;
-  border-radius: 0;
-  width: 100%;
-  box-sizing: border-box;
+.body-sm {
   font-size: 14px;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  line-height: 1.50;
+  color: var(--slate);
 }
 
-input::placeholder { color: var(--muted-soft); }
-input:focus, select:focus, textarea:focus {
-  outline: none;
-  border-color: var(--on-dark);
-  background-color: #101010;
-}
-
-/* Checkbox specific override to avoid hiding it completely */
-input[type="checkbox"] {
-  width: 16px;
-  height: 16px;
-  border: 1px solid var(--hairline-strong);
-  appearance: auto;
-  padding: 0;
-}
-
-select {
-  appearance: none;
-  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999999' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-  background-repeat: no-repeat;
-  background-position: right center;
-  background-size: 16px;
-}
-
-select option {
-  background-color: var(--surface-card);
-  color: var(--on-dark);
-}
-
-/* Cards */
-.card {
-  background-color: var(--surface-card);
-  border: none;
-  border-radius: 0;
-  padding: var(--spacing-lg);
+.caption-uppercase {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--steel);
 }
 
 /* Layout Utilities */
 .container {
   max-width: 1280px;
   margin: 0 auto;
-  padding: var(--spacing-section) 20px;
+  padding: 0 var(--spacing-xxl);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: 1fr;
   gap: var(--spacing-xl);
 }
 
+.grid-2 { grid-template-columns: 1fr; }
 @media (min-width: 768px) {
-  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .grid-2 { grid-template-columns: 1.2fr 1fr; }
+}
+
+.grid-4 { grid-template-columns: 1fr; }
+@media (min-width: 1024px) {
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
 }
 
 /* Spacing Helpers */
-.mt-sm { margin-top: var(--spacing-sm); }
-.mt-md { margin-top: var(--spacing-md); }
-.mt-lg { margin-top: var(--spacing-lg); }
-.mt-xl { margin-top: var(--spacing-xl); }
-.mt-section { margin-top: var(--spacing-section); }
-
+.mb-xs { margin-bottom: var(--spacing-xs); }
 .mb-sm { margin-bottom: var(--spacing-sm); }
 .mb-md { margin-bottom: var(--spacing-md); }
 .mb-lg { margin-bottom: var(--spacing-lg); }
 .mb-xl { margin-bottom: var(--spacing-xl); }
-.mb-section { margin-bottom: var(--spacing-section); }
+.mt-xl { margin-top: var(--spacing-xl); }
 
-.text-center { text-align: center; }
+/* Components */
+.card {
+  background-color: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  padding: var(--spacing-xl);
+  box-shadow: rgba(5, 0, 56, 0.04) 0px 1px 2px 0px;
+  box-sizing: border-box;
+}
 
-/* Wordmark */
-.wordmark {
+/* Sticky-Note Color Variants */
+.card-pastel-teal {
+  background-color: var(--pastel-teal);
+  border: 1px solid rgba(66, 255, 180, 0.15);
+  border-radius: 28px;
+}
+.card-pastel-coral {
+  background-color: var(--pastel-coral);
+  border: 1px solid rgba(255, 100, 80, 0.15);
+  border-radius: 28px;
+}
+.card-pastel-purple {
+  background-color: var(--pastel-purple);
+  border: 1px solid rgba(66, 98, 255, 0.15);
+  border-radius: 28px;
+}
+.card-pastel-yellow {
+  background-color: var(--pastel-yellow);
+  border: 1px solid rgba(255, 213, 0, 0.2);
+  border-radius: 28px;
+}
+
+/* Buttons (Black-Pill Miro CTAs) */
+button, input[type="submit"] {
   font-family: var(--font-display);
   font-size: 14px;
-  letter-spacing: 6px;
-  text-transform: uppercase;
+  font-weight: 500;
+  background-color: var(--ink-deep);
   color: var(--on-dark);
+  border: none;
+  border-radius: 9999px;
+  padding: 12px 24px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+  min-width: 140px;
+}
+
+button:hover {
+  background-color: var(--charcoal);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  background-color: var(--hairline);
+  color: var(--stone);
+  cursor: not-allowed;
+}
+
+/* Secondary Button Outline */
+button.btn-secondary {
+  background-color: transparent;
+  color: var(--ink);
+  border: 1px solid var(--hairline-strong);
+}
+button.btn-secondary:hover {
+  background-color: var(--surface-soft);
+}
+
+/* Inputs */
+input, select, textarea {
+  font-family: var(--font-text);
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+  padding: 12px 16px;
+  height: 44px;
+  border-radius: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 14px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+input::placeholder { color: var(--stone); }
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--brand-blue-action);
+  background-color: var(--canvas);
+}
+
+/* Checkbox override */
+input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--hairline);
+  appearance: auto;
+  padding: 0;
+}
+
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237d7d8a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 16px;
+  padding-right: 40px;
+}
+
+/* Terminal & Log Area */
+.terminal-window {
+  background-color: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  padding: var(--spacing-md);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--charcoal);
+  box-sizing: border-box;
+}
+
+.terminal-line {
+  line-height: 1.6;
+}
+
+/* Miro Wordmark */
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -1px;
+  color: var(--ink-deep);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wordmark::before {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-color: var(--brand-yellow);
+  border-radius: 4px;
 }

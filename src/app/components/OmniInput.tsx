@@ -134,9 +134,9 @@ export default function OmniInput({ onSubmit, onMatchSelect, isLoading }: OmniIn
 
     let compiledTextInput = textInput;
     if (selectedMatch) {
-      compiledTextInput = 'Live Match Context: ' + selectedMatch.teams + 
-        ' | Score: ' + selectedMatch.liveScore + 
-        ' | Status: ' + selectedMatch.status + 
+      compiledTextInput = 'Live Match Context: ' + selectedMatch.teams +
+        ' | Score: ' + selectedMatch.liveScore +
+        ' | Status: ' + selectedMatch.status +
         ' | Venue: ' + (selectedMatch.venue || 'N/A') +
         ' | Over Details: ' + (selectedMatch.overDetails || 'N/A') +
         ' | Bowler Details: ' + (selectedMatch.bowlerDetails || 'N/A') +
@@ -153,9 +153,9 @@ export default function OmniInput({ onSubmit, onMatchSelect, isLoading }: OmniIn
     <form onSubmit={handleSubmit} className="card" style={{ position: 'relative' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--spacing-md)' }}>
         <h3 className="display-sm" style={{ margin: 0 }}>OMNI INPUT</h3>
-        <button 
-          type="button" 
-          onClick={fetchLiveMatches} 
+        <button
+          type="button"
+          onClick={fetchLiveMatches}
           disabled={isFetchingMatches}
           style={{ height: '36px', padding: '0 16px', fontSize: '11px' }}
         >
@@ -166,7 +166,7 @@ export default function OmniInput({ onSubmit, onMatchSelect, isLoading }: OmniIn
       {liveMatches.length > 0 && (
         <div style={{ position: 'relative', marginBottom: 'var(--spacing-md)' }}>
           <label className="caption-uppercase" style={{ display: 'block', marginBottom: 'var(--spacing-xs)' }}>Select Live Match</label>
-          <select 
+          <select
             onChange={(e) => {
               const match = liveMatches.find(m => m.id === e.target.value);
               if (match) handleSelectMatch(match);
@@ -185,7 +185,7 @@ export default function OmniInput({ onSubmit, onMatchSelect, isLoading }: OmniIn
       {selectedMatch && (
         <div style={{ border: '1px solid var(--hairline-strong)', padding: '16px', marginBottom: 'var(--spacing-md)', backgroundColor: '#050505' }}>
           <div style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--primary)', marginBottom: '8px' }}>Match Variables Setup</div>
-          
+
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             <div className="grid grid-2">
               <div>
@@ -221,22 +221,22 @@ export default function OmniInput({ onSubmit, onMatchSelect, isLoading }: OmniIn
       <div style={{ position: 'relative', marginBottom: 'var(--spacing-md)' }}>
         <label className="caption-uppercase" style={{ display: 'block', marginBottom: 'var(--spacing-xs)' }}>Tactical Overrides / State Context</label>
         <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-          <input 
-            type="text" 
-            value={textInput} 
-            onChange={e => setTextInput(e.target.value)} 
+          <input
+            type="text"
+            value={textInput}
+            onChange={e => setTextInput(e.target.value)}
             placeholder={selectedMatch ? "Add custom parameters (e.g. dew present, short boundary)..." : "Type state or use dictation..."}
             style={{ paddingRight: '40px' }}
           />
-          <button 
-            type="button" 
-            onClick={toggleVoiceDictation} 
-            style={{ 
-              position: 'absolute', 
+          <button
+            type="button"
+            onClick={toggleVoiceDictation}
+            style={{
+              position: 'absolute',
               top: '1px',
-              right: '1px', 
-              border: 'none', 
-              padding: '0 12px', 
+              right: '1px',
+              border: 'none',
+              padding: '0 12px',
               height: '42px',
               backgroundColor: 'transparent',
               color: isListening ? '#d4a017' : 'var(--primary)',
@@ -251,33 +251,33 @@ export default function OmniInput({ onSubmit, onMatchSelect, isLoading }: OmniIn
 
       <div style={{ position: 'relative', marginBottom: 'var(--spacing-md)' }}>
         <label className="caption-uppercase" style={{ display: 'block', marginBottom: 'var(--spacing-xs)' }}>Live Match URL (Overrides Grounding)</label>
-        <input 
-          type="text" 
-          value={urlContext} 
-          onChange={e => setUrlContext(e.target.value)} 
+        <input
+          type="text"
+          value={urlContext}
+          onChange={e => setUrlContext(e.target.value)}
           placeholder="https://www.espncricinfo.com/..."
         />
       </div>
 
       <div style={{ position: 'relative', marginBottom: 'var(--spacing-lg)' }}>
         <label className="caption-uppercase" style={{ display: 'block', marginBottom: 'var(--spacing-xs)' }}>Vision Context (Scorecard/Pitch)</label>
-        
+
         {imageBase64 ? (
           <div style={{ position: 'relative', display: 'inline-block' }}>
             <img src={imageBase64} alt="Uploaded" style={{ maxWidth: '100px', maxHeight: '100px', objectFit: 'cover' }} />
-            <button 
-              type="button" 
-              onClick={clearImage} 
+            <button
+              type="button"
+              onClick={clearImage}
               style={{ position: 'absolute', top: 0, right: 0, padding: '2px 6px', fontSize: '10px', minWidth: 'auto', height: 'auto', backgroundColor: 'var(--canvas)' }}
             >
               X
             </button>
           </div>
         ) : (
-          <input 
-            type="file" 
-            accept="image/*" 
-            onChange={handleImageUpload} 
+          <input
+            type="file"
+            accept="image/*"
+            onChange={handleImageUpload}
             ref={fileInputRef}
             style={{ border: 'none', padding: '10px 0', height: 'auto', color: 'var(--muted)' }}
           />
